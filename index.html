@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>露营活动报名系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>🏕️ 露营活动报名系统</h1>
+    <p>欢迎报名参与露营活动，填写基础信息并上传行程、照片和视频资料。</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>报名表单</h2>
+      <form id="campForm">
+        <div class="grid">
+          <label>
+            姓名
+            <input type="text" name="name" required />
+          </label>
+
+          <label>
+            性别
+            <select name="gender" required>
+              <option value="">请选择</option>
+              <option value="男">男</option>
+              <option value="女">女</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+
+          <label>
+            年龄
+            <input type="number" name="age" min="1" max="120" required />
+          </label>
+
+          <label>
+            联系方式
+            <input type="tel" name="contact" placeholder="手机号/微信/邮箱" required />
+          </label>
+
+          <label class="span-2">
+            身份证号
+            <input type="text" name="idCard" maxlength="18" minlength="15" required />
+          </label>
+
+          <label class="span-2">
+            露营行程计划安排（可多文件）
+            <input type="file" id="itinerary" accept=".pdf,.doc,.docx,.txt,.md,.xls,.xlsx" multiple />
+          </label>
+
+          <label>
+            上传照片（可多选）
+            <input type="file" id="photos" accept="image/*" multiple />
+          </label>
+
+          <label>
+            上传视频（可多选）
+            <input type="file" id="videos" accept="video/*" multiple />
+          </label>
+        </div>
+
+        <button type="submit">提交报名</button>
+      </form>
+
+      <div id="uploadPreview" class="upload-preview"></div>
+    </section>
+
+    <section class="card">
+      <h2>报名统计</h2>
+      <p class="summary" id="summary">当前总报名人数：0 人</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>姓名</th>
+              <th>性别</th>
+              <th>年龄</th>
+              <th>联系方式</th>
+              <th>身份证号</th>
+              <th>行程计划</th>
+              <th>照片</th>
+              <th>视频</th>
+            </tr>
+          </thead>
+          <tbody id="registrationTableBody"></tbody>
+        </table>
+      </div>
+      <button id="clearData" class="danger">清空所有报名数据</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
